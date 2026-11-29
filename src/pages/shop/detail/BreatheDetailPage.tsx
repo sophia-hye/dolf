@@ -182,10 +182,10 @@ export function BreatheDetailPage({ product }: { product: ShopProduct }) {
             <CardName style={{ fontSize: u(150) }}>Breathe</CardName>
             <CardDuration style={{ fontSize: u(108) }}>
               {locale === 'ko'
-                ? '2개월 분량 · 데일리 약 62일'
+                ? '2개월 분량'
                 : locale === 'ja'
-                  ? '2か月分 · デイリー約62日'
-                  : '2-month planner · ~62 daily pages'}
+                  ? '2か月分'
+                  : '2-month planner'}
             </CardDuration>
             {editions.length > 1 && (
               <EdRow
