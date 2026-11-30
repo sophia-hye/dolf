@@ -6,7 +6,7 @@ export const businessInfo = {
   registrationNumber: '116-09-70051',
   mailOrderNumber: '2026-서울강동-1459',
   address: '서울특별시 강동구 천호대로168다길 37-7, 301호(성내동)',
-  phone: '010-6291-8111',
+  phone: '1551-1690',
   email: 'hello@dolfstory.com',
   hostingProvider: 'Vercel Inc.',
   privacyOfficer: '김지혜',
