@@ -21,6 +21,7 @@ import { MyPage } from '@/pages/account/MyPage'
 import { TermsPage } from '@/pages/legal/TermsPage'
 import { PrivacyPage } from '@/pages/legal/PrivacyPage'
 import { RefundPage } from '@/pages/legal/RefundPage'
+import { HanjanghanjeolPrivacyPage } from '@/pages/legal/HanjanghanjeolPrivacyPage'
 import { AdminLayout } from '@/pages/admin/AdminLayout'
 import { DashboardPage } from '@/pages/admin/DashboardPage'
 import { MembersPage } from '@/pages/admin/MembersPage'
@@ -74,6 +75,11 @@ export function App() {
           <Route path="terms" element={<TermsPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="refund" element={<RefundPage />} />
+          {/* 한장한절 앱 전용 방침 — 스토어 심사가 이 URL을 그대로 엽니다. */}
+          <Route
+            path="hanjanghanjeol/privacy"
+            element={<HanjanghanjeolPrivacyPage />}
+          />
           <Route path="*" element={<PlaceholderPage title="Not Found" />} />
         </Route>
 
