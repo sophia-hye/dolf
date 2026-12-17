@@ -34,6 +34,19 @@ export function RouteSeo() {
     (p) => path === p || path.startsWith(`${p}/`),
   )
 
+  // 한장한절 앱 전용 개인정보처리방침. 본문이 한국어뿐이라 로케일과 무관하게
+  // 한국어 메타를 쓴다 — 제목만 번역하면 내용과 어긋난다.
+  // scripts/prerender.mjs의 같은 경로 항목과 문구를 맞출 것.
+  if (path === '/hanjanghanjeol/privacy') {
+    return (
+      <Seo
+        title="한장한절 개인정보처리방침"
+        description="성경 통독 앱 한장한절(One Chapter, One Verse)의 개인정보처리방침 — 처리하는 항목과 목적, 보유 기간, 처리위탁과 국외 이전, 이용자의 권리."
+        path={path}
+      />
+    )
+  }
+
   // Dedicated group/bulk-order landing (not in the i18n seo dictionary).
   if (path === '/group-order') {
     const title =
