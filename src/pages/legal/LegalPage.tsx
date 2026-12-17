@@ -284,7 +284,12 @@ const Table = styled.table<{ $cols: number }>`
   line-height: 1.7;
 `
 
+/*
+ * keep-all: 한국어는 음절마다 끊을 수 있어 좁은 칸에서 "그룹이 고/른 것"처럼
+ * 낱말 가운데가 갈라진다. 띄어쓰기에서만 줄을 바꾸게 한다.
+ */
 const Th = styled.th`
+  word-break: keep-all;
   padding: 10px 12px;
   border: 1px solid ${({ theme }) => theme.colors.border};
   background-color: ${({ theme }) => theme.colors.surface};
@@ -295,6 +300,7 @@ const Th = styled.th`
 `
 
 const Td = styled.td`
+  word-break: keep-all;
   padding: 10px 12px;
   border: 1px solid ${({ theme }) => theme.colors.border};
   vertical-align: top;
