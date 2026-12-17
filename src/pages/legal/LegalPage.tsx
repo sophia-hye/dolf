@@ -92,7 +92,7 @@ function renderBlock(block: LegalBlock, key: number): ReactNode {
     case 'table':
       return (
         <TableScroll key={key}>
-          <Table>
+          <Table $cols={block.columns.length}>
             <thead>
               <tr>
                 {block.columns.map((c) => (
@@ -270,9 +270,14 @@ const TableScroll = styled.div`
   -webkit-overflow-scrolling: touch;
 `
 
-const Table = styled.table`
+/*
+ * min-width scales with the column count so narrow tables fit a phone
+ * outright and only wide ones need the sideways scroll — a fixed floor made
+ * two-column tables scroll for no reason.
+ */
+const Table = styled.table<{ $cols: number }>`
   width: 100%;
-  min-width: 420px;
+  min-width: ${({ $cols }) => $cols * 150}px;
   border-collapse: collapse;
   font-family: ${({ theme }) => theme.fonts.kr};
   font-size: ${({ theme }) => theme.fontSizes.nav};
