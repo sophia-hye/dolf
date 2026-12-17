@@ -46,6 +46,12 @@ const ROUTES = [
       'DoLF 공식 스토어에서 Breathe 플래너와 성경통독 트래커를 만나보세요.',
   },
   {
+    path: '/hanjanghanjeol/privacy',
+    title: '한장한절 개인정보처리방침 — DoLF',
+    description:
+      '성경 통독 앱 한장한절(One Chapter, One Verse)의 개인정보처리방침 — 처리하는 항목과 목적, 보유 기간, 처리위탁과 국외 이전, 이용자의 권리.',
+  },
+  {
     path: '/group-order',
     title: '교회·단체 발주 — DoLF',
     description:
