@@ -22,6 +22,8 @@ import { TermsPage } from '@/pages/legal/TermsPage'
 import { PrivacyPage } from '@/pages/legal/PrivacyPage'
 import { RefundPage } from '@/pages/legal/RefundPage'
 import { HanjanghanjeolPrivacyPage } from '@/pages/legal/HanjanghanjeolPrivacyPage'
+import { HanjanghanjeolTermsPage } from '@/pages/legal/HanjanghanjeolTermsPage'
+import { HanjanghanjeolGuidelinesPage } from '@/pages/legal/HanjanghanjeolGuidelinesPage'
 import { AdminLayout } from '@/pages/admin/AdminLayout'
 import { DashboardPage } from '@/pages/admin/DashboardPage'
 import { MembersPage } from '@/pages/admin/MembersPage'
@@ -75,10 +77,22 @@ export function App() {
           <Route path="terms" element={<TermsPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="refund" element={<RefundPage />} />
-          {/* 한장한절 앱 전용 방침 — 스토어 심사가 이 URL을 그대로 엽니다. */}
+          {/*
+            한장한절 앱 전용 문서 — 스토어 심사가 이 URL을 그대로 엽니다.
+            앱의 app.json이 terms/guidelines 주소를 직접 걸고 있어, 경로를
+            바꾸면 앱이 죽은 링크를 겁니다.
+          */}
           <Route
             path="hanjanghanjeol/privacy"
             element={<HanjanghanjeolPrivacyPage />}
+          />
+          <Route
+            path="hanjanghanjeol/terms"
+            element={<HanjanghanjeolTermsPage />}
+          />
+          <Route
+            path="hanjanghanjeol/guidelines"
+            element={<HanjanghanjeolGuidelinesPage />}
           />
           <Route path="*" element={<PlaceholderPage title="Not Found" />} />
         </Route>

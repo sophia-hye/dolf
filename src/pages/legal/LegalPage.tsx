@@ -11,6 +11,7 @@ export type LegalBlock =
   | { readonly type: 'subheading'; readonly text: string }
   | { readonly type: 'paragraph'; readonly text: string }
   | { readonly type: 'list'; readonly items: readonly string[] }
+  | { readonly type: 'ordered-list'; readonly items: readonly string[] }
   | { readonly type: 'note'; readonly text: string }
   | {
       readonly type: 'table'
@@ -39,6 +40,11 @@ export interface LegalDoc {
  * Minimal inline markup so legal copy can be transcribed verbatim from its
  * markdown source — **emphasis**, `code`, and [links](https://example.com) —
  * without pulling in a markdown renderer.
+ *
+ * Emphasis is rendered recursively: the terms wrap a whole clause in bold and
+ * a document link sits inside it (`**[공동체 가이드라인](…)은 이 약관의
+ * 일부입니다.**`). Treating that clause as flat text printed the raw brackets.
+ * `pattern` is built per call, so the recursion cannot clobber its lastIndex.
  */
 function renderInline(text: string): ReactNode[] {
   const nodes: ReactNode[] = []
@@ -51,7 +57,7 @@ function renderInline(text: string): ReactNode[] {
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > last) nodes.push(text.slice(last, match.index))
     if (match[1] !== undefined) {
-      nodes.push(<strong key={key++}>{match[1]}</strong>)
+      nodes.push(<strong key={key++}>{renderInline(match[1])}</strong>)
     } else if (match[2] !== undefined) {
       nodes.push(<Code key={key++}>{match[2]}</Code>)
     } else {
@@ -88,6 +94,18 @@ function renderBlock(block: LegalBlock, key: number): ReactNode {
             <ListItem key={i}>{renderInline(item)}</ListItem>
           ))}
         </List>
+      )
+    /*
+     * 약관의 각 항은 번호로 서로를 가리킨다(제10조가 "제9조 제4항"을 부른다).
+     * 그래서 조문 안의 항은 글머리표가 아니라 번호로 나와야 한다.
+     */
+    case 'ordered-list':
+      return (
+        <OrderedList key={key}>
+          {block.items.map((item, i) => (
+            <ListItem key={i}>{renderInline(item)}</ListItem>
+          ))}
+        </OrderedList>
       )
     case 'table':
       return (
@@ -236,6 +254,11 @@ const Subheading = styled.h3`
 const List = styled.ul`
   margin: 0 0 16px;
   padding-left: 20px;
+`
+
+const OrderedList = styled.ol`
+  margin: 0 0 16px;
+  padding-left: 22px;
 `
 
 const ListItem = styled.li`

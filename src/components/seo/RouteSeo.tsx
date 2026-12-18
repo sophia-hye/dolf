@@ -34,14 +34,34 @@ export function RouteSeo() {
     (p) => path === p || path.startsWith(`${p}/`),
   )
 
-  // 한장한절 앱 전용 개인정보처리방침. 본문이 한국어뿐이라 로케일과 무관하게
-  // 한국어 메타를 쓴다 — 제목만 번역하면 내용과 어긋난다.
+  // 한장한절 앱 전용 문서(방침·약관·가이드라인). 본문이 한국어뿐이라 로케일과
+  // 무관하게 한국어 메타를 쓴다 — 제목만 번역하면 내용과 어긋난다.
   // scripts/prerender.mjs의 같은 경로 항목과 문구를 맞출 것.
   if (path === '/hanjanghanjeol/privacy') {
     return (
       <Seo
         title="한장한절 개인정보처리방침"
         description="성경 통독 앱 한장한절(One Chapter, One Verse)의 개인정보처리방침 — 처리하는 항목과 목적, 보유 기간, 처리위탁과 국외 이전, 이용자의 권리."
+        path={path}
+      />
+    )
+  }
+
+  if (path === '/hanjanghanjeol/terms') {
+    return (
+      <Seo
+        title="한장한절 이용약관"
+        description="성경 통독 앱 한장한절(One Chapter, One Verse)의 이용약관 — 서비스의 내용, 결제와 환불, 금지행위, 신고와 조치, 계정 해지."
+        path={path}
+      />
+    )
+  }
+
+  if (path === '/hanjanghanjeol/guidelines') {
+    return (
+      <Seo
+        title="한장한절 공동체 가이드라인"
+        description="성경 통독 앱 한장한절(One Chapter, One Verse)의 공동체 가이드라인 — 그룹에서 하지 말아야 할 것, 신고와 차단, 조치의 기준."
         path={path}
       />
     )
