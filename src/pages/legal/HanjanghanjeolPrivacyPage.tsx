@@ -26,10 +26,10 @@
  * 이 방침은 한장한절 앱 전용이며, dolfstory.com 사이트(DoLF 서비스)의
  * 개인정보처리방침(`PrivacyPage.tsx`)과는 별개의 문서입니다.
  */
-import { LegalPage, type LegalDoc } from '@/pages/legal/LegalPage'
+import { LegalPage, type LegalDoc } from '@/pages/legal/LegalPage';
 
-const TERMS_URL = 'https://www.dolfstory.com/hanjanghanjeol/terms'
-const GUIDELINES_URL = 'https://www.dolfstory.com/hanjanghanjeol/guidelines'
+const TERMS_URL = 'https://www.dolfstory.com/hanjanghanjeol/terms';
+const GUIDELINES_URL = 'https://www.dolfstory.com/hanjanghanjeol/guidelines';
 
 const doc: LegalDoc = {
   title: '한장한절 개인정보처리방침',
@@ -39,7 +39,7 @@ const doc: LegalDoc = {
     'DoLF(도울프, 이하 "회사")는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.',
   meta: [
     '앱 이름: 한장한절 (One Chapter, One Verse)',
-    '시행일: 2026년 12월 17일',
+    '시행일: 2026년 12월 18일',
     '문의: hello@dolfstory.com',
     `함께 보기: [이용약관](${TERMS_URL}), [공동체 가이드라인](${GUIDELINES_URL})`,
   ],
@@ -94,18 +94,9 @@ const doc: LegalDoc = {
               '그룹 공유 통계 — 읽은 장 수, 이번 달 읽은 장 수, 연속 기록',
               '그룹 명단과 리더보드 표시',
             ],
-            [
-              '마지막으로 읽은 날 (날짜 하나)',
-              '순위를 쓰지 않는 그룹에서 "오늘 읽었는지" 표시',
-            ],
-            [
-              '기도제목 — 본문, 목록에 두는 기간, 응답 표시',
-              '그룹 안에서 기도제목 나누기',
-            ],
-            [
-              '중보 기록 — 어느 기도제목에 기도를 눌렀는지',
-              '중보한 사람 **수** 표시',
-            ],
+            ['마지막으로 읽은 날 (날짜 하나)', '순위를 쓰지 않는 그룹에서 "오늘 읽었는지" 표시'],
+            ['기도제목 — 본문, 목록에 두는 기간, 응답 표시', '그룹 안에서 기도제목 나누기'],
+            ['중보 기록 — 어느 기도제목에 기도를 눌렀는지', '중보한 사람 **수** 표시'],
           ],
         },
         {
@@ -120,7 +111,7 @@ const doc: LegalDoc = {
         {
           type: 'list',
           items: [
-            '**위치, 주소록, 사진, 카메라, 마이크, 통화 기록, 광고 식별자(IDFA·광고 ID)** — 접근하지 않습니다. 기기 수 제한에 쓰는 구분값은 앱이 스스로 만든 값이며 광고 식별자가 아닙니다(1-2)',
+            '**위치 권한, 주소록, 사진, 카메라, 마이크, 통화 기록, 광고 식별자(IDFA·광고 ID)** — 앱이 접근하지 않습니다. 기기 수 제한에 쓰는 구분값은 앱이 스스로 만든 값이며 광고 식별자가 아닙니다(1-2). 다만 광고를 띄우는 과정에서 Google이 IP 주소로부터 대략적인 위치를 파악하는 점은 2.에 적었습니다',
             '**분석·추적 SDK** — 쓰지 않습니다. 이용자의 행동을 기록해 보내는 코드가 앱에 없습니다',
             '**성경 본문 조회 기록** — 본문이 앱에 함께 들어 있어, 어떤 구절을 펼쳤는지 서버에 묻지 않습니다 (읽음으로 체크한 장·절은 1-2에 따라 동기화됩니다)',
             '**결제 수단 정보** — 카드번호 등은 Apple App Store 또는 Google Play가 처리하며 회사는 받지도, 보관하지도 않습니다',
@@ -148,9 +139,29 @@ const doc: LegalDoc = {
             '광고 콘텐츠 등급을 `G`로 제한해 도박·주류 등 민감 범주를 제외합니다',
           ],
         },
+        { type: 'subheading', text: '2-1. Google이 광고를 띄우며 수집하는 것' },
         {
           type: 'paragraph',
-          text: '광고 송출 과정에서 Google이 자체 방침에 따라 처리하는 정보는 [Google 광고 정책](https://policies.google.com/technologies/ads)을 따릅니다. 프리미엄(구독 또는 평생 이용권) 이용자에게는 광고가 표시되지 않습니다.',
+          text: 'Google Mobile Ads SDK는 광고를 띄우고 그 성과를 재기 위해 다음을 수집할 수 있습니다. 이 정보는 **회사 서버로 오지 않으며**, Google이 자체 방침에 따라 처리합니다.',
+        },
+        {
+          type: 'table',
+          columns: ['항목', '쓰임'],
+          rows: [
+            ['대략적인 위치 (IP 주소에서 파생)', '지역에 맞는 광고 송출'],
+            ['기기 ID (광고 식별자가 아닙니다)', '같은 광고 반복 방지, 부정 클릭 차단'],
+            ['광고 데이터 (어떤 광고가 보였는지)', '광고 성과 측정'],
+            ['제품 상호작용 (앱 실행, 광고 조회)', '광고 성과 측정'],
+            ['비정상 종료 로그, 실적 데이터', 'SDK 문제 진단'],
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: '아동 대상 처리로 설정되어 있어 이 정보는 **맞춤형 광고를 만드는 데 쓰이지 않으며, 다른 앱이나 웹사이트에서의 활동과 연결되지 않습니다.**',
+        },
+        {
+          type: 'paragraph',
+          text: '자세한 내용은 [Google 광고 정책](https://policies.google.com/technologies/ads)과 [AdMob 데이터 공개](https://developers.google.com/admob/ios/privacy/data-disclosure)를 보십시오. 프리미엄(구독 또는 평생 이용권) 이용자에게는 광고가 표시되지 않습니다.',
         },
       ],
     },
@@ -162,19 +173,10 @@ const doc: LegalDoc = {
           columns: ['항목', '보유 기간'],
           rows: [
             ['계정 정보, 읽음 기록, 메모·하이라이트', '계정 삭제 시까지'],
-            [
-              '기도제목과 중보 기록',
-              '글을 지울 때까지 (계정·그룹이 지워지면 함께)',
-            ],
-            [
-              '기기 안에만 있는 데이터',
-              '앱 삭제 시까지 (회사가 접근할 수 없습니다)',
-            ],
+            ['기도제목과 중보 기록', '글을 지울 때까지 (계정·그룹이 지워지면 함께)'],
+            ['기기 안에만 있는 데이터', '앱 삭제 시까지 (회사가 접근할 수 없습니다)'],
             ['결제·환불 기록', 'Apple·Google이 각자의 방침에 따라 보관'],
-            [
-              '신고 접수 기록',
-              '신고를 취소할 때까지 (계정이 지워지면 함께)',
-            ],
+            ['신고 접수 기록', '신고를 취소할 때까지 (계정이 지워지면 함께)'],
           ],
         },
         {
@@ -213,11 +215,7 @@ const doc: LegalDoc = {
             ['Supabase Inc.', '계정 인증, 데이터베이스 보관', '1-2의 전 항목'],
             ['솔라피(Solapi)', '인증번호(SMS) 발송', '휴대전화번호'],
             ['Google LLC (AdMob)', '광고 송출', '2.에 적은 범위'],
-            [
-              'Apple Inc. / Google LLC',
-              '결제·구독 처리',
-              '결제 정보 (회사는 받지 않음)',
-            ],
+            ['Apple Inc. / Google LLC', '결제·구독 처리', '결제 정보 (회사는 받지 않음)'],
           ],
         },
       ],
@@ -329,14 +327,8 @@ const doc: LegalDoc = {
           type: 'table',
           columns: ['그룹이 고른 것', '구성원에게 보이는 것'],
           rows: [
-            [
-              '순위 보기',
-              '읽은 장 수, 이번 달 읽은 장 수, 연속 기록, 그리고 그 순위',
-            ],
-            [
-              '순위 안 보기',
-              '**오늘 읽었는지만** — 장 수는 서로에게 보이지 않습니다',
-            ],
+            ['순위 보기', '읽은 장 수, 이번 달 읽은 장 수, 연속 기록, 그리고 그 순위'],
+            ['순위 안 보기', '**오늘 읽었는지만** — 장 수는 서로에게 보이지 않습니다'],
           ],
         },
         {
@@ -394,8 +386,8 @@ const doc: LegalDoc = {
       ],
     },
   ],
-}
+};
 
 export function HanjanghanjeolPrivacyPage() {
-  return <LegalPage doc={doc} />
+  return <LegalPage doc={doc} />;
 }
