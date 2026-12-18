@@ -33,7 +33,7 @@ const GUIDELINES_URL = 'https://www.dolfstory.com/hanjanghanjeol/guidelines';
 
 const doc: LegalDoc = {
   title: '한장한절 개인정보처리방침',
-  updated: '2026년 12월 17일',
+  updated: '2026년 12월 18일',
   draft: false,
   intro:
     'DoLF(도울프, 이하 "회사")는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.',
